@@ -7,7 +7,7 @@ function Products({ addToCart, addToWishlist }) {
 
   function fetchProducts() {
 
-    fetch("http://localhost:3000/products")
+    fetch("http://localhost:3000/getproducts")
       .then((response) => response.json())
       .then((data) => {
         setProducts(data);
