@@ -1,0 +1,154 @@
+/* ===========================
+   HOME
+=========================== */
+
+.home{
+    min-height:90vh;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:60px;
+
+    gap:60px;
+
+    background-image:url("https://media.istockphoto.com/id/1400857995/vector/detailed-illustration-of-sea-and-beach-top-view-summer-vacation-background-illustration.jpg?s=612x612&w=0&k=20&c=lTevly3y6WYXb6iINTQySoFsVuTMW0R6rv815Fd3mGw=");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    position:relative;
+}
+
+.home::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,40,80,.45);
+}
+
+.home-left,
+.home-right{
+    position:relative;
+    z-index:1;
+}
+
+/* Left Side */
+
+.home-left{
+    flex:1;
+}
+
+.home-left h1{
+    font-size:60px;
+    color:#ffffff;
+    margin-bottom:20px;
+    text-shadow:0 0 15px #00d4ff;
+}
+
+.home-left p{
+    font-size:22px;
+    color:#f1faff;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+/* Button */
+
+.shop-btn{
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+.shop-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 0 20px cyan;
+
+}
+
+/* Right Side */
+
+.home-right{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.home-right img{
+
+    width:500px;
+
+    border-radius:25px;
+
+    animation:float 4s ease-in-out infinite;
+
+    box-shadow:0 0 25px rgba(0,255,255,.5);
+
+}
+
+/* Floating Animation */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+.home{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.home-left h1{
+
+    font-size:42px;
+
+}
+
+.home-right img{
+
+    width:90%;
+
+}
+
+}
