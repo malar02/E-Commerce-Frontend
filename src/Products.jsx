@@ -17,12 +17,12 @@ function Products({ addToCart, addToWishlist }) {
       );
 
       if (!response.ok) {
-        throw new Error("Failed to fetch products");
+        throw new Error(`Failed to fetch products: ${response.status}`);
       }
 
       const data = await response.json();
 
-      console.log("Products:", data);
+      console.log("Products from backend:", data);
 
       setProducts(data);
 
