@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 function ProductDetails() {
@@ -6,18 +6,54 @@ function ProductDetails() {
     const { id } = useParams();
 
     const [product, setProduct] = useState(null);
+    const [error, setError] = useState("");
 
     useEffect(() => {
 
-        fetch(`http://localhost:3000/products/${id}`)
-            .then((response) => response.json())
-            .then((data) => setProduct(data))
-            .catch((err) => console.log(err));
+        fetch(
+            `https://e-commerce-backend-t8q6.onrender.com/products/${id}`
+        )
+            .then((response) => {
+
+                if (!response.ok) {
+                    throw new Error("Product not found");
+                }
+
+                return response.json();
+            })
+            .then((data) => {
+
+                console.log("Product Details:", data);
+
+                setProduct(data);
+            })
+            .catch((err) => {
+
+                console.error("Error:", err);
+
+                setError("Unable to load product details");
+            });
 
     }, [id]);
 
+    if (error) {
+        return (
+            <div className="details-container">
+                <h2>{error}</h2>
+
+                <Link to="/products">
+                    ← Back to Products
+                </Link>
+            </div>
+        );
+    }
+
     if (!product) {
-        return <h2>Loading...</h2>;
+        return (
+            <div className="details-container">
+                <h2>Loading...</h2>
+            </div>
+        );
     }
 
     return (
@@ -25,7 +61,12 @@ function ProductDetails() {
         <div className="details-container">
 
             <div className="left">
-                <img src={product.image} alt={product.name} />
+
+                <img
+                    src={product.image}
+                    alt={product.name}
+                />
+
             </div>
 
             <div className="right">
@@ -34,16 +75,22 @@ function ProductDetails() {
 
                 <h2>${product.price}</h2>
 
-                <p><b>Category:</b> {product.category}</p>
+                <p>
+                    <b>Category:</b> {product.category}
+                </p>
 
-                <p>{product.description}</p>
+                <p>
+                    {product.description}
+                </p>
+
+                <Link to="/products">
+                    ← Back to Products
+                </Link>
 
             </div>
 
         </div>
-
     );
-
 }
 
 export default ProductDetails;
