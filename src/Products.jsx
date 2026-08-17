@@ -11,7 +11,10 @@ function Products({ addToCart, addToWishlist }) {
 
   async function fetchProducts() {
     try {
-      const response = await fetch("http://localhost:3000/getProducts");
+
+      const response = await fetch(
+        "https://e-commerce-backend-t8q6.onrender.com/getProducts"
+      );
 
       if (!response.ok) {
         throw new Error("Failed to fetch products");
@@ -24,7 +27,9 @@ function Products({ addToCart, addToWishlist }) {
       setProducts(data);
 
     } catch (error) {
-      console.error("Error:", error);
+
+      console.error("Error fetching products:", error);
+
     }
   }
 
@@ -32,11 +37,17 @@ function Products({ addToCart, addToWishlist }) {
     <div className="product-container">
 
       {products.length === 0 ? (
+
         <h2>No Products Available</h2>
+
       ) : (
+
         products.map((product) => (
 
-          <div className="product-card" key={product._id}>
+          <div
+            className="product-card"
+            key={product._id}
+          >
 
             <img
               src={product.image}
@@ -54,12 +65,14 @@ function Products({ addToCart, addToWishlist }) {
             <div className="btn-group">
 
               <button
+                type="button"
                 onClick={() => addToCart(product)}
               >
                 🛒 Add to Cart
               </button>
 
               <button
+                type="button"
                 onClick={() => addToWishlist(product)}
               >
                 ❤️ Wishlist
@@ -77,6 +90,7 @@ function Products({ addToCart, addToWishlist }) {
           </div>
 
         ))
+
       )}
 
     </div>
